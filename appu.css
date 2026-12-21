@@ -1,0 +1,48 @@
+/* Appu — portfolio assistant widget. Navy/teal, mobile friendly. */
+:root{--appu-navy:#12355b;--appu-teal:#0e7c7b;--appu-ink:#1c2b3a;--appu-muted:#5a6b7c;--appu-line:#dfe7ee;--appu-soft:#eaf2f2}
+.appu-btn{position:fixed;right:16px;bottom:16px;z-index:90;width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:linear-gradient(145deg,var(--appu-navy),var(--appu-teal));box-shadow:0 8px 24px rgba(18,53,91,.35);cursor:pointer;padding:6px;display:flex;align-items:center;justify-content:center}
+.appu-btn:hover{transform:translateY(-2px)}
+.appu-btn:focus-visible,.appu-close:focus-visible,.appu-send:focus-visible,.appu-chip:focus-visible{outline:3px solid #7fc8c7;outline-offset:2px}
+.appu-btn .appu-pup{width:48px;height:48px}
+.appu-btn-label{position:absolute;right:72px;bottom:22px;background:#fff;color:var(--appu-navy);border:1px solid var(--appu-line);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:700;box-shadow:0 4px 14px rgba(18,53,91,.15);white-space:nowrap;pointer-events:none}
+.appu-panel{position:fixed;right:14px;bottom:92px;z-index:95;width:min(380px,calc(100vw - 28px));max-height:min(620px,calc(100dvh - 112px));background:#fff;border:1px solid var(--appu-line);border-radius:18px;box-shadow:0 18px 48px rgba(18,53,91,.28);display:none;flex-direction:column;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--appu-ink)}
+.appu-panel.open{display:flex}
+.appu-head{background:linear-gradient(135deg,var(--appu-navy),var(--appu-teal));color:#fff;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.appu-avatar{width:62px;height:62px;flex:0 0 62px;background:rgba(255,255,255,.16);border-radius:50%;padding:4px}
+.appu-head h3{margin:0;font-size:1.05rem;line-height:1.2}
+.appu-head p{margin:2px 0 0;font-size:.82rem;opacity:.92}
+.appu-status{font-size:.78rem;opacity:.9;margin-top:2px;min-height:1em}
+.appu-close{margin-left:auto;align-self:flex-start;background:rgba(255,255,255,.18);color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer}
+.appu-msgs{padding:14px;overflow-y:auto;background:#f6f8fa;display:flex;flex-direction:column;gap:9px;min-height:220px}
+.appu-msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:.92rem;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.appu-msg.bot{background:#fff;border:1px solid var(--appu-line);border-bottom-left-radius:4px;align-self:flex-start}
+.appu-msg.user{background:var(--appu-teal);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.appu-msg a{color:var(--appu-teal);font-weight:600}
+.appu-chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 4px;background:#f6f8fa}
+.appu-chip{border:1px solid var(--appu-line);background:#fff;color:var(--appu-navy);border-radius:999px;padding:6px 11px;font-size:.82rem;font-weight:600;cursor:pointer}
+.appu-chip:hover{background:var(--appu-soft)}
+.appu-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--appu-line);background:#fff}
+.appu-input{flex:1;min-width:0;border:1px solid var(--appu-line);border-radius:999px;padding:10px 14px;font-size:.95rem;font-family:inherit}
+.appu-input:focus{outline:2px solid var(--appu-teal);outline-offset:1px}
+.appu-send{background:var(--appu-teal);color:#fff;border:0;border-radius:50%;width:42px;height:42px;flex:0 0 42px;cursor:pointer;font-size:1rem}
+.appu-note{padding:0 14px 10px;font-size:.74rem;color:var(--appu-muted);background:#fff}
+/* Puppy animation */
+.appu-pup{width:100%;height:100%;overflow:visible}
+.appu-pup .ear{transform-origin:center;transform-box:fill-box;animation:appu-ear 3.2s ease-in-out infinite}
+.appu-pup .ear-r{animation-delay:.25s}
+.appu-pup .tail{transform-origin:20% 85%;transform-box:fill-box;animation:appu-wag 1.1s ease-in-out infinite}
+.appu-pup .eye{transform-origin:center;transform-box:fill-box;animation:appu-blink 4.4s infinite}
+.appu-pup .pupil{transition:transform .18s ease}
+.appu-pup .head{transform-origin:center;transform-box:fill-box;transition:transform .25s ease}
+.appu-panel.reading .appu-pup .head{transform:rotate(-4deg) translateY(2px)}
+.appu-panel.thinking .appu-pup .head{animation:appu-think .7s ease-in-out infinite}
+.appu-panel.thinking .appu-pup .tail{animation-duration:.45s}
+@keyframes appu-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes appu-ear{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+@keyframes appu-wag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(14deg)}}
+@keyframes appu-think{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
+.appu-dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--appu-teal);animation:appu-dot 1s infinite}
+.appu-dots span:nth-child(2){animation-delay:.15s}.appu-dots span:nth-child(3){animation-delay:.3s}
+@keyframes appu-dot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+@media(max-width:480px){.appu-panel{right:10px;bottom:88px}.appu-btn{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.appu-pup .ear,.appu-pup .tail,.appu-pup .eye,.appu-panel.thinking .appu-pup .head{animation:none}}
